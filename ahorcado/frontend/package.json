@@ -1,0 +1,17 @@
+{
+  "name": "ahorcado-frontend",
+  "version": "1.0.0",
+  "description": "Servidor estático para el juego El Ahorcado (HTML/CSS/JS)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

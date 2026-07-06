@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El Ahorcado — Expediente de palabras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="cabecera">
+    <button class="btn-tema" id="btnTema" title="Cambiar modo" aria-label="Cambiar entre modo claro y oscuro">
+      <span class="btn-tema__icono" id="iconoTema">🌙</span>
+      <span class="btn-tema__label" id="labelTema">Claro</span>
+    </button>
+    <div class="cabecera__interior">
+      <p class="cabecera__ficha">EXPEDIENTE N.° 06 — JS6</p>
+      <h1 class="cabecera__titulo">EL AHORCADO</h1>
+      <p class="cabecera__subtitulo">Adiviná la palabra letra por letra antes de que se acabe la soga</p>
+    </div>
+    <div class="soga" aria-hidden="true"></div>
+  </header>
+
+  <main class="disposicion">
+
+    <!-- ==================== JUEGO ==================== -->
+    <section class="panel panel--juego" id="panelJuego" aria-label="Tablero de juego">
+      <div class="estado-juego">
+        <div class="estado-item">
+          <span class="estado-item__valor" id="intentos">6</span>
+          <span class="estado-item__etiqueta">intentos</span>
+        </div>
+        <div class="estado-item">
+          <span class="estado-item__valor" id="cronometro">0s</span>
+          <span class="estado-item__etiqueta">tiempo</span>
+        </div>
+        <div class="estado-item estado-item--destacado">
+          <span class="estado-item__valor" id="puntosActuales">0</span>
+          <span class="estado-item__etiqueta">puntos</span>
+        </div>
+      </div>
+
+      <div class="mesa-juego">
+        <svg id="dibujoAhorcado" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid meet">
+          <!-- Horca -->
+          <line x1="10" y1="240" x2="150" y2="240" class="horca-base"/>
+          <line x1="40" y1="240" x2="40" y2="10" class="horca-poste"/>
+          <line x1="40" y1="10" x2="120" y2="10" class="horca-brazo"/>
+          <line x1="120" y1="10" x2="120" y2="40" class="horca-soga"/>
+          <!-- Partes del cuerpo (ocultas por defecto) -->
+          <circle id="parte-cabeza" cx="120" cy="60" r="20" class="parte oculto"/>
+          <line id="parte-torso" x1="120" y1="80" x2="120" y2="150" class="parte oculto"/>
+          <line id="parte-brazoIzq" x1="120" y1="95" x2="95" y2="130" class="parte oculto"/>
+          <line id="parte-brazoDer" x1="120" y1="95" x2="145" y2="130" class="parte oculto"/>
+          <line id="parte-piernaIzq" x1="120" y1="150" x2="95" y2="190" class="parte oculto"/>
+          <line id="parte-piernaDer" x1="120" y1="150" x2="145" y2="190" class="parte oculto"/>
+        </svg>
+
+        <div class="palabra-oculta" id="palabraOculta" aria-live="polite"></div>
+      </div>
+
+      <div class="teclado" id="teclado"></div>
+
+      <div class="acciones-juego">
+        <button class="boton boton--fantasma" id="btnNuevaPalabra">↻ Nueva palabra</button>
+      </div>
+
+      <p class="mensaje" id="mensajeJuego"></p>
+    </section>
+
+    <!-- ==================== LATERAL: GUARDAR + RANKING ==================== -->
+    <aside class="lateral">
+
+      <section class="panel panel--guardar oculto" id="panelGuardar" aria-label="Guardar puntaje">
+        <h2 class="panel__titulo">Firmá tu expediente</h2>
+        <p class="panel__ayuda">Guardá tu resultado en la tabla de posiciones.</p>
+        <div class="campo-guardar">
+          <input type="text" id="nombreJugador" placeholder="Tu nombre" maxlength="30" />
+          <button class="boton boton--primario" id="btnGuardarScore">Guardar</button>
+        </div>
+        <p class="mensaje" id="mensajeGuardar"></p>
+      </section>
+
+      <section class="panel panel--ranking" aria-label="Tabla de posiciones">
+        <div class="panel__cabecera">
+          <h2 class="panel__titulo">🏆 Tabla de posiciones</h2>
+          <div class="panel__acciones">
+            <button class="boton boton--icono" id="btnActualizarRanking" title="Actualizar ranking">↻</button>
+            <button class="boton boton--icono" id="btnDescargarPdf" title="Descargar PDF">⬇</button>
+          </div>
+        </div>
+        <div class="tabla-scroll">
+          <table id="tablaRanking">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Puntos</th>
+                <th>Tiempo</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoRanking"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <footer class="pie">
+    <p>Backend escritor <code>:4000</code> · Backend lector <code>:4001</code></p>
+  </footer>
+
+  <!-- Librerías externas vía CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="hangman.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
